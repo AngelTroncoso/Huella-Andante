@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg-canvas: #F7F9FC;
+  --bg-surface: #EDF2F8;
+  --bg-card: #FFFFFF;
+  --ink-primary: #101D35;
+  --ink-secondary: #4A5872;
+  --border-hairline: #D8E2EB;
+  --accent-huechuraba: #0050EE;
+  --accent-huechuraba-hover: #1E3C86;
+  --accent-azure: #0071FF;
+  --accent-ochre: #945D00;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.75rem;
+  margin-top: 0.2rem;
+  color: var(--accent-huechuraba);
+}
+
+/* Custom Leaflet marker styles */
+.huella-marker {
+  background: transparent;
+  border: none;
+}
+
+.huella-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: #0050EE;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(16, 29, 53, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.huella-pin:hover,
+.huella-pin.is-active {
+  transform: scale(1.14);
+  background-color: #945D00;
+}
+
+.huella-pin.is-visited {
+  background-color: #1E3C86;
+}
+
+.huella-landmark-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #101D35;
+  border: 1.5px solid #1E3C86;
+  box-shadow: 0 2px 8px rgba(16, 29, 53, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.huella-landmark-pin.type-inversion {
+  background-color: #945D00;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.huechuraba-dark-tiles {
+  filter: invert(92%) hue-rotate(180deg) brightness(0.92) contrast(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

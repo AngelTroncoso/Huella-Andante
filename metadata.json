@@ -1,0 +1,6 @@
+{
+  "name": "Huella Andante — Huechuraba Literaria y Patrimonial",
+  "description": "Plataforma cultural, literaria y de inversión turística para explorar los escritores, la memoria viva y los senderos patrimoniales de Huechuraba, Chile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
