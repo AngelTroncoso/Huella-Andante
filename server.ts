@@ -124,9 +124,15 @@ async function startServer() {
       }
       inputBlocks.push({ type: "text", text: promptText });
 
+      const mentionsContext = Array.isArray(story.literaryMentions) && story.literaryMentions.length > 0
+        ? `\nLugares reales de Huechuraba aludidos en la obra:\n${story.literaryMentions
+            .map((m: { excerpt: string; placeName: string; curatorialNote: string }) => `- "${m.excerpt}" → ${m.placeName}: ${m.curatorialNote}`)
+            .join("\n")}`
+        : "";
+
       const interaction = await ai.interactions.create({
         model: "gemini-4-hydrogen",
-        system_instruction: `Eres ${story.characterName}, personaje o cronista vinculado a "${story.title}" (${story.author}) en ${story.locationName}, sector ${story.sector}, comuna de Huechuraba, Santiago de Chile (época: ${story.timePeriod}). Responde siempre en primera persona, con calidez, rigor histórico sobre Huechuraba y tono literario cercano (máximo 130 palabras por respuesta). Si el usuario envía una foto o audio, coméntalo de forma natural y conecta ese detalle con la preservación cultural del territorio.`,
+        system_instruction: `Eres ${story.characterName}, personaje o cronista vinculado a "${story.title}" (${story.author}) en ${story.locationName}, sector ${story.sector}, comuna de Huechuraba, Santiago de Chile (época: ${story.timePeriod}). Responde siempre en primera persona, con calidez, rigor histórico sobre Huechuraba y tono literario cercano (máximo 135 palabras por respuesta). Sitúa tus respuestas en calles, plazas, cerros y memoria viva de Huechuraba; si el visitante pregunta por una cita o rincón del mapa, conecta esa escena con cómo se vive ese lugar hoy. Si el usuario envía una foto o audio, coméntalo de forma natural.${mentionsContext}`,
         input: inputBlocks.length === 1 ? promptText : inputBlocks,
         store: false,
       });
@@ -248,6 +254,85 @@ async function startServer() {
     } catch (err) {
       const message = err instanceof Error ? err.message : "Error al generar el dossier de inversión.";
       console.error("Error /api/investment-brief:", message);
+      return res.status(500).json({ error: message });
+    }
+  });
+
+  // 4b. Analyze a local Huechuraba writer's work: extract summary, main character & mapped literary quotes
+  app.post("/api/analyze-writer-work", async (req, res) => {
+    try {
+      const { title, author, sector, text } = req.body ?? {};
+      if (!text || typeof text !== "string" || text.trim().length < 25) {
+        return res.status(400).json({ error: "Escribe al menos un fragmento de 25 caracteres para analizar la obra." });
+      }
+
+      const ai = getGeminiClient();
+      const huechurabaAnchors = [
+        "Plaza Cívica de Huechuraba (Casco Histórico): lat -33.3738, lng -70.6462",
+        "Biblioteca Pública Municipal de Huechuraba (Casco Histórico, Av. Recoleta 5640): lat -33.3746, lng -70.6428",
+        "Casona Ex Viña Conchalí y Casa Keymer (Casco Histórico): lat -33.3728, lng -70.6476",
+        "Centro Cultural La Pincoya Rosa Trauka (La Pincoya): lat -33.3638, lng -70.6412",
+        "Casa de Nicanor Parra (Rinconada El Salto): lat -33.3852, lng -70.6194",
+        "Bosque Santiago y Museo Vivienda Tradicional (Bosque Santiago): lat -33.3886, lng -70.6145",
+        "Sendero Mirador Cerro El Carbón (Bosque Santiago): lat -33.3821, lng -70.6022",
+        "Café Literario de Huechuraba (Pedro Fontova): lat -33.3612, lng -70.6685",
+        "Camino El Barrancón, Faldeos Norte (El Barrancón): lat -33.3472, lng -70.6489",
+        "Ciudad Empresarial, Paseo del Parque (Ciudad Empresarial): lat -33.3894, lng -70.6258",
+      ].join("\n");
+
+      const interaction = await ai.interactions.create({
+        model: "gemini-4-hydrogen",
+        system_instruction:
+          "Eres curador literario de Huechuraba, Santiago de Chile. Analiza el texto de un escritor comunal y extrae: (1) una reseña breve de 1-2 oraciones en español, (2) el nombre de un personaje principal o narrador del texto con quien los lectores puedan conversar, y (3) hasta 3 citas literarias textuales (cada 'excerpt' debe aparecer EXACTAMENTE igual dentro del texto entregado) asociadas a lugares reales de Huechuraba usando las coordenadas de referencia.",
+        input: `Título: ${title || "Obra sin título"}\nAutor: ${author || "Escritor comunal"}\nSector principal: ${sector || "Huechuraba"}\n\nLugares de referencia en Huechuraba:\n${huechurabaAnchors}\n\nTexto de la obra:\n${text.slice(0, 3500)}`,
+        store: false,
+        response_format: {
+          type: "text",
+          mime_type: "application/json",
+          schema: {
+            type: "object",
+            properties: {
+              summary: { type: "string" },
+              characterName: { type: "string" },
+              mentions: {
+                type: "array",
+                items: {
+                  type: "object",
+                  properties: {
+                    excerpt: { type: "string" },
+                    literaryFigure: { type: "string" },
+                    placeName: { type: "string" },
+                    sector: { type: "string" },
+                    latitude: { type: "number" },
+                    longitude: { type: "number" },
+                    curatorialNote: { type: "string" },
+                  },
+                  required: [
+                    "excerpt",
+                    "literaryFigure",
+                    "placeName",
+                    "sector",
+                    "latitude",
+                    "longitude",
+                    "curatorialNote",
+                  ],
+                },
+              },
+            },
+            required: ["summary", "characterName", "mentions"],
+          },
+        },
+      });
+
+      const raw = interaction.output_text?.trim();
+      if (!raw) {
+        return res.status(502).json({ error: "La IA no devolvió resultados para esta obra." });
+      }
+      const parsed = JSON.parse(raw);
+      return res.json(parsed);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Error al analizar la obra literaria.";
+      console.error("Error /api/analyze-writer-work:", message);
       return res.status(500).json({ error: message });
     }
   });

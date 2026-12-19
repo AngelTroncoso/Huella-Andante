@@ -14,7 +14,7 @@ export default function Footer() {
               </p>
             </div>
             <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#4A5872]">
-              Archivo literario territorial, preservación de memoria comunitaria y vitrina de inversión turística para la comuna de Huechuraba, Región Metropolitana de Chile.
+              Archivo literario territorial, vitrina de escritores comunales, preservación de la memoria viva y guía de turismo cultural para la comuna de Huechuraba, Región Metropolitana de Chile.
             </p>
           </div>
 
@@ -35,7 +35,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/stories" className="hover:text-[#0050EE] hover:underline">
-                  Archivo de escritores
+                  Escritores comunales
                 </Link>
               </li>
             </ul>
@@ -43,12 +43,12 @@ export default function Footer() {
 
           <div className="md:col-span-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-[#4A5872]">
-              Territorio e Inversión
+              Patrimonio y Turismo
             </p>
             <ul className="mt-3 space-y-2 text-sm text-[#101D35]">
               <li>
-                <Link to="/inversion" className="hover:text-[#0050EE] hover:underline">
-                  Polos de inversión turística
+                <Link to="/visita" className="hover:text-[#0050EE] hover:underline">
+                  Guía Visita Huechuraba
                 </Link>
               </li>
               <li>

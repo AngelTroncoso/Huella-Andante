@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { CulturalLandmark, RouteTransportMode, Story } from "../types";
+import { CulturalLandmark, LiteraryMention, RouteTransportMode, Story } from "../types";
 
 interface HuechurabaLeafletMapProps {
   stories: Story[];
   landmarks: CulturalLandmark[];
+  mentions?: LiteraryMention[];
   selectedStoryId: string | null;
   selectedLandmarkId: string | null;
+  selectedMentionId?: string | null;
   visitedIds: Set<string>;
   routePoints: Array<{ latitude: number; longitude: number; label: string }>;
   routeGeometry?: [number, number][] | null;
@@ -16,6 +18,7 @@ interface HuechurabaLeafletMapProps {
   darkTiles: boolean;
   onSelectStory: (story: Story) => void;
   onSelectLandmark: (landmark: CulturalLandmark) => void;
+  onSelectMention?: (mention: LiteraryMention) => void;
 }
 
 const HUECHURABA_CENTER: [number, number] = [-33.372, -70.635];
@@ -23,8 +26,10 @@ const HUECHURABA_CENTER: [number, number] = [-33.372, -70.635];
 export default function HuechurabaLeafletMap({
   stories,
   landmarks,
+  mentions = [],
   selectedStoryId,
   selectedLandmarkId,
+  selectedMentionId = null,
   visitedIds,
   routePoints,
   routeGeometry = null,
@@ -33,6 +38,7 @@ export default function HuechurabaLeafletMap({
   darkTiles,
   onSelectStory,
   onSelectLandmark,
+  onSelectMention,
 }: HuechurabaLeafletMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -159,25 +165,60 @@ export default function HuechurabaLeafletMap({
       });
       marker.addTo(layer);
     });
+
+    mentions.forEach((mention, idx) => {
+      const isSelected = mention.id === selectedMentionId;
+      const icon = L.divIcon({
+        className: "huella-marker",
+        html: `<div class="huella-mention-pin ${isSelected ? "is-active" : ""}">C${idx + 1}</div>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+      });
+
+      const marker = L.marker([mention.latitude, mention.longitude], { icon, zIndexOffset: 500 });
+      marker.bindTooltip(`“${mention.excerpt}” → ${mention.placeName}`, {
+        direction: "top",
+        offset: [0, -14],
+      });
+      marker.on("click", () => {
+        onSelectMention?.(mention);
+        map.flyTo([mention.latitude, mention.longitude], 16, { duration: 0.6 });
+      });
+      marker.addTo(layer);
+    });
   }, [
     stories,
     landmarks,
+    mentions,
     selectedStoryId,
     selectedLandmarkId,
+    selectedMentionId,
     visitedIds,
     onSelectStory,
     onSelectLandmark,
+    onSelectMention,
   ]);
 
-  // Fly to selected story if changed externally
+  // Fly to selected mention or story if changed externally
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !selectedStoryId || (routeGeometry && routeGeometry.length >= 2)) return;
-    const target = stories.find((s) => s.id === selectedStoryId);
-    if (target) {
-      map.flyTo([target.latitude, target.longitude], 14, { duration: 0.6 });
+    if (!map || (routeGeometry && routeGeometry.length >= 2)) return;
+
+    if (selectedMentionId) {
+      const targetMention = mentions.find((m) => m.id === selectedMentionId);
+      if (targetMention) {
+        map.flyTo([targetMention.latitude, targetMention.longitude], 16, { duration: 0.65 });
+        return;
+      }
     }
-  }, [selectedStoryId, stories, routeGeometry]);
+
+    if (selectedStoryId) {
+      const target = stories.find((s) => s.id === selectedStoryId);
+      if (target) {
+        map.flyTo([target.latitude, target.longitude], 14, { duration: 0.6 });
+      }
+    }
+  }, [selectedStoryId, selectedMentionId, stories, mentions, routeGeometry]);
 
   // Draw street-snapped polyline (or fallback only if routing service failed)
   useEffect(() => {

@@ -9,6 +9,7 @@ import StoriesPage from "./pages/StoriesPage";
 import StoryDetailPage from "./pages/StoryDetailPage";
 import ChatPage from "./pages/ChatPage";
 import InvestmentPage from "./pages/InvestmentPage";
+import VisitHuechurabaPage from "./pages/VisitHuechurabaPage";
 import ProfilePage from "./pages/ProfilePage";
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
               <Route path="/stories" element={<StoriesPage />} />
               <Route path="/story/:id" element={<StoryDetailPage />} />
               <Route path="/chat/:id" element={<ChatPage />} />
+              <Route path="/visita" element={<VisitHuechurabaPage />} />
               <Route path="/inversion" element={<InvestmentPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="*" element={<HomePage />} />

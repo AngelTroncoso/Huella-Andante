@@ -24,7 +24,7 @@ export default function HomePage() {
               Donde el cerro guarda la palabra
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4A5872]">
-              Un mapa vivo de escritores, antipoemas y memoria comunitaria en Huechuraba. Preserva el patrimonio cultural de Rinconada El Salto, La Pincoya y Bosque Santiago mientras proyecta nuevos polos de turismo e inversión creativa.
+              Un mapa vivo de escritores comunales, historia literaria chilena y memoria de barrio en Huechuraba. Recorre Rinconada El Salto, La Pincoya, la Plaza Cívica y Bosque Santiago con audioguías, citas georreferenciadas y personajes con los que puedes conversar.
             </p>
           </div>
 
@@ -37,10 +37,10 @@ export default function HomePage() {
               Explorar mapa patrimonial
             </Link>
             <Link
-              to="/inversion"
+              to="/visita"
               className="inline-flex items-center gap-2 rounded-md border border-[#D8E2EB] bg-white px-5 py-3 text-sm font-semibold text-[#101D35] transition-colors duration-150 hover:bg-[#EDF2F8] whitespace-nowrap shrink-0"
             >
-              Dossier de inversión turística
+              Planificar visita a Huechuraba
               <ArrowUpRight className="h-4 w-4 text-[#4A5872]" />
             </Link>
           </div>
@@ -85,10 +85,8 @@ export default function HomePage() {
           <p className="mt-1 text-xs text-[#4A5872]">Reserva natural Bosque Santiago</p>
         </div>
         <div>
-          <p className="font-mono-tabular text-2xl font-semibold text-[#101D35]">
-            {investmentPoles.length} polos
-          </p>
-          <p className="mt-1 text-xs text-[#4A5872]">Oportunidades de inversión turística</p>
+          <p className="font-mono-tabular text-2xl font-semibold text-[#101D35]">1877</p>
+          <p className="mt-1 text-xs text-[#4A5872]">Patrimonio histórico y cívico vivo</p>
         </div>
       </section>
 
@@ -184,13 +182,13 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* 03. Llamado a la Inversión Turística y Cultural */}
+      {/* 03. Invitación al Turismo Cultural y Preservación Patrimonial */}
       <section className="mt-20 rounded-lg border border-[#D8E2EB] bg-white overflow-hidden">
         <div className="grid lg:grid-cols-12 lg:items-stretch">
           <div className="lg:col-span-6 min-h-[260px]">
             <img
               src={INVESTMENT_IMAGE_PATH}
-              alt="Pabellón arquitectónico contemporáneo en madera y vidrio en Ciudad Empresarial, Huechuraba"
+              alt="Espacios culturales y arquitectónicos en Huechuraba al pie del cerro"
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover"
             />
@@ -199,22 +197,22 @@ export default function HomePage() {
           <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-6">
             <div>
               <p className="font-mono-tabular text-xs uppercase tracking-widest text-[#945D00]">
-                03 · Inversión turística y alianzas
+                03 · Visita Huechuraba
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-[#101D35] sm:text-3xl text-balance">
-                Invertir en cultura y hospitalidad al norte de Santiago
+                Turismo cultural, cerro y memoria viva al norte de Santiago
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#4A5872]">
-                Huechuraba combina la conectividad de Ciudad Empresarial y Vespucio Norte con activos culturales únicos: la casa de Nicanor Parra en Rinconada El Salto, 180 hectáreas de Bosque Santiago y una vibrante escena comunitaria en La Pincoya y Pedro Fontova.
+                A minutos del Metro Vespucio Norte, Huechuraba reúne senderos nativos en Bosque Santiago, la casona donde escribió Nicanor Parra en Rinconada El Salto, el muralismo de La Pincoya y cafés literarios en Pedro Fontova para disfrutar todo el día.
               </p>
 
               <div className="mt-6 grid gap-3 border-t border-[#D8E2EB] pt-5 sm:grid-cols-2">
                 {investmentPoles.slice(0, 2).map((pole) => (
                   <div key={pole.id}>
                     <p className="text-xs font-semibold text-[#101D35]">{pole.sector}</p>
-                    <p className="mt-0.5 text-xs text-[#4A5872]">{pole.category}</p>
+                    <p className="mt-0.5 text-xs text-[#4A5872]">{pole.culturalAnchor}</p>
                     <p className="mt-1 font-mono-tabular text-xs font-medium text-[#0050EE]">
-                      {pole.ticketRange}
+                      {pole.category}
                     </p>
                   </div>
                 ))}
@@ -223,17 +221,17 @@ export default function HomePage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                to="/inversion"
+                to="/visita"
                 className="inline-flex items-center gap-2 rounded-md bg-[#0050EE] px-5 py-2.5 text-sm font-semibold text-[#F7F9FC] transition-colors hover:bg-[#1E3C86] whitespace-nowrap shrink-0"
               >
-                Abrir portal de inversión
+                Planificar visita cultural
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/stories"
                 className="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium text-[#101D35] hover:underline whitespace-nowrap shrink-0"
               >
-                Aportar memoria comunitaria
+                Explorar escritores comunales
               </Link>
             </div>
           </div>

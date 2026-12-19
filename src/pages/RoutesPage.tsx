@@ -15,13 +15,27 @@ import {
 import { routes } from "../data/routes";
 import { useHeritage } from "../contexts/HeritageContext";
 import { getRouteStories } from "../utils/heritageLogic";
-import { CulturalRoute, Story } from "../types";
+import { CulturalRoute, RouteAudienceTag, Story } from "../types";
+
+const AUDIENCE_LABELS: Record<RouteAudienceTag, string> = {
+  colegios: "Apto para colegios",
+  familiar: "Caminata familiar",
+  fotografico: "Fotográfico-literario",
+  vehicular: "En vehículo",
+  senderismo: "Senderismo",
+};
 
 export default function RoutesPage() {
   const { allStories } = useHeritage();
+  const [selectedAudience, setSelectedAudience] = useState<"all" | RouteAudienceTag>("all");
   const [narratives, setNarratives] = useState<Record<string, string>>({});
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<Record<string, string>>({});
+
+  const visibleRoutes =
+    selectedAudience === "all"
+      ? routes
+      : routes.filter((r) => r.audienceTags?.includes(selectedAudience));
 
   const openInGoogleMaps = (route: CulturalRoute, stops: Story[]) => {
     if (stops.length === 0) return;
@@ -113,8 +127,41 @@ export default function RoutesPage() {
         </Link>
       </header>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        {routes.map((route, index) => {
+      {/* Audience Filter Bar */}
+      <div
+        role="group"
+        aria-label="Filtrar rutas según tipo de visitante"
+        className="mt-6 flex flex-wrap items-center gap-2"
+      >
+        <span className="mr-1 text-xs font-semibold text-[#4A5872]">
+          Enfoque del recorrido:
+        </span>
+        {(
+          [
+            { id: "all", label: "Todos los recorridos" },
+            { id: "colegios", label: "Apto para colegios" },
+            { id: "familiar", label: "Caminata familiar" },
+            { id: "fotografico", label: "Fotográfico-literario" },
+            { id: "vehicular", label: "En vehículo" },
+          ] as const
+        ).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setSelectedAudience(tab.id)}
+            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              selectedAudience === tab.id
+                ? "bg-[#0050EE] text-white"
+                : "border border-[#D8E2EB] bg-white text-[#4A5872] hover:bg-[#EDF2F8] hover:text-[#101D35]"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        {visibleRoutes.map((route, index) => {
           const stops = getRouteStories(route, allStories);
           const isLoading = loadingId === route.id;
           const narrative = narratives[route.id];
@@ -151,6 +198,18 @@ export default function RoutesPage() {
                   {route.title}
                 </h2>
                 <p className="mt-1 text-xs font-medium text-[#4A5872]">{route.subtitle}</p>
+                {route.audienceTags && route.audienceTags.length > 0 && (
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {route.audienceTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded border border-[#D8E2EB] bg-[#EDF2F8] px-2 py-0.5 text-[11px] font-medium text-[#101D35]"
+                      >
+                        {AUDIENCE_LABELS[tag]}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <p className="mt-3 text-sm leading-relaxed text-[#4A5872]">{route.description}</p>
 
                 {/* Vehicle feasibility notice */}

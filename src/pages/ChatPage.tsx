@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ImagePlus, Loader2, Mic, MicOff, Send, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowLeft, ImagePlus, Loader2, MapPin, Mic, MicOff, Send, Volume2, VolumeX, X } from "lucide-react";
 import { useHeritage } from "../contexts/HeritageContext";
 import { validateMultimodalAttachment } from "../utils/heritageLogic";
 
@@ -23,10 +23,10 @@ interface Message {
 }
 
 const SUGGESTED_QUESTIONS = [
-  "¿Cómo cambió este sector de Huechuraba con los años?",
-  "¿Qué rincón patrimonial recomiendas visitar primero?",
-  "¿Cómo nació esta historia en el territorio?",
-  "¿Qué valor cultural aporta a quienes visitan la comuna?",
+  "Si camino hoy por este sector de Huechuraba, ¿qué huellas de tu historia vería?",
+  "¿Qué escena de la obra nació exactamente en este lugar?",
+  "¿Qué plaza, casona o sendero cercano recomiendas visitar ahora?",
+  "¿Cómo ha cambiado la vida de este barrio desde entonces?",
 ];
 
 function fileToBase64(blob: Blob): Promise<string> {
@@ -250,6 +250,7 @@ export default function ChatPage() {
             timePeriod: story.timePeriod,
             characterName: story.characterName,
             summary: story.summary,
+            literaryMentions: story.literaryMentions,
           },
           messages: nextMessages.map((m) => ({ role: m.role, content: m.content })),
           attachment: currentAttachment
@@ -314,6 +315,27 @@ export default function ChatPage() {
           {autoVoiceReply ? "Voz automática activa" : "Escuchar respuestas"}
         </button>
       </div>
+
+      {/* Situated places strip */}
+      {story.literaryMentions && story.literaryMentions.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-[#D8E2EB] bg-white px-4 py-3 text-xs">
+          <span className="font-semibold text-[#945D00]">Lugares aludidos por {story.characterName}:</span>
+          {story.literaryMentions.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              onClick={() =>
+                sendMessage(`Cuéntame qué ocurrió en ${m.placeName} cuando escribieron "${m.excerpt}".`)
+              }
+              disabled={loading}
+              className="inline-flex items-center gap-1 rounded border border-[#D8E2EB] bg-[#FFFBEB] px-2.5 py-1 text-[11px] font-medium text-[#101D35] hover:border-[#945D00] disabled:opacity-50"
+            >
+              <MapPin className="h-3 w-3 text-[#945D00]" />
+              {m.placeName}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Conversation Container */}
       <section

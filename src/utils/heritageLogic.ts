@@ -2,6 +2,7 @@ import type {
   Achievement,
   CulturalRoute,
   InvestmentInquiry,
+  LiteraryMention,
   RouteTransportMode,
   Story,
   StoryCategory,
@@ -297,4 +298,55 @@ export function assessVehicleRouteConditions(input: {
       "Todas las paradas conectan por avenidas y calles urbanas habilitadas para circulación vehicular.",
   };
 }
+
+export interface TextMentionSegment {
+  text: string;
+  mention?: LiteraryMention;
+}
+
+export function splitTextByMentions(
+  paragraph: string,
+  mentions: LiteraryMention[] = []
+): TextMentionSegment[] {
+  if (!paragraph || mentions.length === 0) {
+    return [{ text: paragraph }];
+  }
+
+  let segments: TextMentionSegment[] = [{ text: paragraph }];
+
+  for (const mention of mentions) {
+    const excerpt = mention.excerpt.trim();
+    if (!excerpt) continue;
+
+    const nextSegments: TextMentionSegment[] = [];
+    for (const seg of segments) {
+      if (seg.mention) {
+        nextSegments.push(seg);
+        continue;
+      }
+      const lowerText = seg.text.toLowerCase();
+      const lowerExcerpt = excerpt.toLowerCase();
+      const matchIdx = lowerText.indexOf(lowerExcerpt);
+      if (matchIdx === -1) {
+        nextSegments.push(seg);
+        continue;
+      }
+      if (matchIdx > 0) {
+        nextSegments.push({ text: seg.text.slice(0, matchIdx) });
+      }
+      nextSegments.push({
+        text: seg.text.slice(matchIdx, matchIdx + excerpt.length),
+        mention,
+      });
+      const after = seg.text.slice(matchIdx + excerpt.length);
+      if (after) {
+        nextSegments.push({ text: after });
+      }
+    }
+    segments = nextSegments;
+  }
+
+  return segments;
+}
+
 

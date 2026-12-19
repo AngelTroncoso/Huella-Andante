@@ -8,8 +8,8 @@ const navLinks = [
   { to: "/", label: "Inicio" },
   { to: "/map", label: "Mapa" },
   { to: "/routes", label: "Rutas" },
-  { to: "/stories", label: "Archivo" },
-  { to: "/inversion", label: "Inversión" },
+  { to: "/stories", label: "Escritores" },
+  { to: "/visita", label: "Visita Huechuraba" },
 ];
 
 export default function TopNav() {

@@ -22,6 +22,7 @@ export const routes: CulturalRoute[] = [
       parkingInfo:
         "Estacionamiento disponible en Ciudad Empresarial, portón Bosque Santiago, entorno Plaza Cívica y Boulevard Pedro Fontova.",
     },
+    audienceTags: ["vehicular", "familiar", "fotografico"],
   },
   {
     id: "1",
@@ -43,6 +44,7 @@ export const routes: CulturalRoute[] = [
         "Acceso vehicular permitido hasta Rinconada El Salto y estacionamiento de Bosque Santiago (Camino La Pirámide). El ascenso final al Cerro El Carbón es exclusivamente peatonal.",
       parkingInfo: "Estacionamiento habilitado en acceso Bosque Santiago (Camino La Pirámide 6000).",
     },
+    audienceTags: ["colegios", "fotografico", "senderismo"],
   },
   {
     id: "2",
@@ -63,6 +65,7 @@ export const routes: CulturalRoute[] = [
         "Todas las paradas conectan por calles urbanas pavimentadas (Av. Recoleta, Pedro Aguirre Cerda y Carlos Aguirre Luco) con circulación vehicular regular.",
       parkingInfo: "Estacionamiento público en Av. Recoleta 5640 y entorno Plaza Cívica.",
     },
+    audienceTags: ["colegios", "familiar"],
   },
   {
     id: "3",
@@ -83,6 +86,7 @@ export const routes: CulturalRoute[] = [
         "El vehículo solo llega hasta la portería de Bosque Santiago. El recorrido interior entre viviendas tradicionales y la subida al Cerro El Carbón son estrictamente peatonales.",
       parkingInfo: "Estacionamiento interior en portería Bosque Santiago.",
     },
+    audienceTags: ["colegios", "familiar", "senderismo", "fotografico"],
   },
   {
     id: "4",
@@ -104,5 +108,6 @@ export const routes: CulturalRoute[] = [
         "Tramo pavimentado entre Ciudad Empresarial y Av. Pedro Fontova; el acceso final hacia los faldeos de El Barrancón presenta camino rural semi-pavimentado de baja velocidad.",
       parkingInfo: "Estacionamiento en Av. del Parque y Av. Pedro Fontova 6100.",
     },
+    audienceTags: ["vehicular", "fotografico"],
   },
 ];

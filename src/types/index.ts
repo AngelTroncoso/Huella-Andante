@@ -9,11 +9,45 @@ export type HuechurabaSector =
   | "Pedro Fontova"
   | "El Barrancón";
 
+export interface LiteraryMention {
+  id: string;
+  excerpt: string;
+  literaryFigure: string;
+  placeName: string;
+  sector: HuechurabaSector;
+  latitude: number;
+  longitude: number;
+  curatorialNote: string;
+  landmarkId?: string;
+}
+
+export type StoryOriginType = "patrimonio-chileno" | "escritor-comunal";
+
+export interface TimeLayerEntry {
+  eraLabel: string;
+  headline: string;
+  narrative: string;
+  landscapeNote: string;
+}
+
+export interface MemoryCapsule {
+  id: string;
+  storyId: string;
+  authorName: string;
+  originGroup: string;
+  era: string;
+  memoryText: string;
+  createdAt: string;
+}
+
 export interface Story {
   id: string;
   title: string;
   author: string;
   authorRole: string;
+  authorBio?: string;
+  bookAvailability?: string;
+  originType?: StoryOriginType;
   locationName: string;
   sector: HuechurabaSector;
   latitude: number;
@@ -33,6 +67,21 @@ export interface Story {
   accessionCode: string;
   heritageSignificance: string;
   isCommunitySubmitted?: boolean;
+  isMicroStory?: boolean;
+  contestDivision?: string;
+  literaryMentions?: LiteraryMention[];
+  timeLayers?: TimeLayerEntry[];
+}
+
+export interface LocalWriterProfile {
+  id: string;
+  name: string;
+  role: string;
+  sector: HuechurabaSector;
+  bio: string;
+  featuredBookTitle: string;
+  availability: string;
+  storyId: string;
 }
 
 export interface VehicleFeasibility {
@@ -42,6 +91,13 @@ export interface VehicleFeasibility {
   conditionNote: string;
   parkingInfo?: string;
 }
+
+export type RouteAudienceTag =
+  | "colegios"
+  | "familiar"
+  | "fotografico"
+  | "vehicular"
+  | "senderismo";
 
 export interface CulturalRoute {
   id: string;
@@ -55,6 +111,7 @@ export interface CulturalRoute {
   sectorFocus: HuechurabaSector;
   investmentHighlight: string;
   vehicleFeasibility: VehicleFeasibility;
+  audienceTags?: RouteAudienceTag[];
 }
 
 export type RouteTransportMode = "driving" | "walking";
