@@ -8,7 +8,7 @@ import {
   assessVehicleRouteConditions,
   estimateModeDurationMin,
   formatOsrmManeuverEs,
-} from "./src/utils/heritageLogic";
+} from "./src/utils/heritageLogic.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

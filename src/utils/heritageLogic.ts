@@ -1,4 +1,4 @@
-import {
+import type {
   Achievement,
   CulturalRoute,
   InvestmentInquiry,
@@ -8,7 +8,7 @@ import {
   UserProgress,
   VehicleConditionAssessment,
   VehicleFeasibility,
-} from "../types";
+} from "../types/index.ts";
 
 export function filterStories(
   allStories: Story[],
